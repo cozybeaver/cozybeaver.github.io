@@ -237,10 +237,11 @@ textarea{resize:vertical;min-height:70px;font-size:13.5px}
 
 /* contact */
 .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.contact-card{background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.contact-card{background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
 .contact-card .label{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--fg-faint)}
-.contact-card .val{font-family:var(--mono);font-size:14px;margin-top:8px;color:var(--accent);word-break:break-all}
-.contact-card .btn{margin-top:14px}
+.contact-card .val{font-family:var(--mono);font-size:14px;margin-top:8px;margin-bottom:14px;color:var(--accent);word-break:break-all}
+.contact-card .btn{margin-top:auto;width:100%;justify-content:center}
+.contact-card .btn.done{color:var(--good);border-color:var(--good)}
 
 /* footer */
 footer{border-top:1px solid var(--border);margin-top:clamp(50px,8vw,90px);padding-block:30px 40px}
@@ -253,7 +254,7 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
 
 <nav class="nav">
   <div class="wrap nav-in">
-    <button class="brand keep" id="brandHome"><span class="tick">0x<span style="color: #e5e7eb;">101</span></span><span class="cursor"></span></button>
+    <button class="brand keep" id="brandHome"><span class="tick">0x</span>101<span class="cursor"></span></button>
     <div class="nav-links">
       <a data-nav="catalogo" data-i18n="nav.catalog">catalog</a>
       <a data-nav="comprar" class="keep" data-i18n="nav.howto">how to buy</a>
@@ -401,7 +402,7 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
     <div class="contact-card">
       <div class="label" data-i18n="contact.emailLabel">email · tuta</div>
       <div class="val" id="tutaVal"></div>
-      <button class="btn btn-ghost copy" id="copyTuta" type="button" data-i18n="contact.copyEmail">copy email</button>
+      <button class="btn btn-ghost" id="copyTuta" type="button" data-i18n="contact.copyEmail">copy email</button>
     </div>
     <div class="contact-card">
       <div class="label">simplex</div>
@@ -426,21 +427,21 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
 
 const CONFIG = {
   wallet:  "0x79cC4418C4550ABcCbf91c3945b3AA016d2C133D",
-  network: "Polygon (taxa baixa)",                 
+  network: "Polygon (taxa baixa)",
 
-  tuta:    "0x101adm@tutamail.com",                 
-  simplex: "https://smp9.simplex.im/a#YFs2zPnzWHUxPWU0DhJdfMcigJIf0mdz7hdVklBY9hU", 
+  tuta:    "0x101adm@tutamail.com",
+  simplex: "https://smp9.simplex.im/a#YFs2zPnzWHUxPWU0DhJdfMcigJIf0mdz7hdVklBY9hU",
 
-  web3formsKey: "", 
+  web3formsKey: "",
 
   defaultLang: "en",
 
   products: [
     {
-      id: "enigma-of-fear",                
+      id: "enigma-of-fear",
       version: "v1.0",
-      price: 5,                             
-      status: "wip",                        
+      price: 5,
+      status: "wip",
       i18n: {
         en: {
           name: "Enigma of Fear",
@@ -511,9 +512,9 @@ const CONFIG = {
       }
     },
     {
-      id: "sniper-ghost-warrior-3",         
+      id: "sniper-ghost-warrior-3",
       version: "v7.0",
-      price: 7,                            
+      price: 7,
       status: "ok",
       i18n: {
         en: {
@@ -595,17 +596,17 @@ const CONFIG = {
       }
     },
     {
-      id: "hollow-knight-silksong",         
+      id: "hollow-knight-silksong",
       version: "",
       price: null,
       status: "soon",
-      soon: true,                           
+      soon: true,
       i18n: {
         en: {
           name: "Hollow Knight: Silksong",
           game: "PC (Steam)",
           statusLabel: "in development",
-          desc: "Planned not built yet. It is still to be developed and implemented. The full feature list (health, silk, resources and more) will be published here once it is ready."
+          desc: "Planned table — not built yet. It is still to be developed and implemented. The full feature list (health, silk, resources and more) will be published here once it is ready."
         },
         pt: {
           name: "Hollow Knight: Silksong",
@@ -615,7 +616,7 @@ const CONFIG = {
         }
       }
     }
-    
+
   ]
 };
 
