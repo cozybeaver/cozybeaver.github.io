@@ -6,13 +6,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;450;500;600;700&display=swap">
 
 <style>
-/* ---------------------------------------------------------------
-   0x101 — loja de tabelas de cheat (.CT) para jogos single-player
-   Duas vistas numa página: vitrine (home) e página por jogo,
-   trocadas pelo #hash (cada jogo tem link próprio). Identidade de
-   editor hexadecimal: mono p/ marca e dados, sans p/ texto, destaque
-   teal. Tema escuro por padrão + tema claro completo.
-----------------------------------------------------------------*/
 
 :root{
   --bg:#0b0d10; --bg-raised:#14171c; --bg-inset:#0f1216;
@@ -66,7 +59,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
   background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.nav-in{display:flex;align-items:center;gap:18px;height:60px}
+.nav-in{display:flex;align-items:center;gap:14px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);
   font-weight:700;font-size:18px;letter-spacing:.5px;text-decoration:none;cursor:pointer;
   background:none;border:none;color:inherit;padding:0}
@@ -79,6 +72,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav-links a{font-family:var(--mono);font-size:12.5px;color:var(--fg-muted);
   text-decoration:none;padding:7px 11px;border-radius:var(--radius-sm);cursor:pointer}
 .nav-links a:hover{color:var(--fg);background:var(--bg-raised)}
+.nav-ctl{display:flex;align-items:center;gap:8px}
+.langer{display:flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.langer button{background:transparent;border:none;color:var(--fg-muted);
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.3px;padding:6px 9px;cursor:pointer;line-height:1}
+.langer button+button{border-left:1px solid var(--border)}
+.langer button.active{background:var(--accent);color:var(--accent-fg);font-weight:600}
+.langer button:not(.active):hover{color:var(--fg);background:var(--bg-raised)}
 .themer{font-family:var(--mono);font-size:12px;color:var(--fg-muted);
   background:transparent;border:1px solid var(--border);border-radius:var(--radius-sm);
   padding:6px 10px;cursor:pointer}
@@ -132,9 +132,9 @@ section{scroll-margin-top:84px}
 .price{font-family:var(--mono);font-weight:700;font-size:17px}
 .price small{font-size:11px;color:var(--fg-faint);font-weight:500}
 .card .go{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
-.card.soon{border-style:dashed;align-items:flex-start;justify-content:center;min-height:180px;cursor:default}
+.card.soon{border-style:dashed;cursor:default;opacity:.92}
 .card.soon:hover{transform:none;border-color:var(--border)}
-.card.soon p{color:var(--fg-faint);font-family:var(--mono);font-size:13px;margin-top:10px}
+.card.soon .desc{color:var(--fg-faint)}
 
 /* --- how-to steps --- */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
@@ -228,7 +228,9 @@ textarea{resize:vertical;min-height:70px;font-size:13.5px}
 .confirm{border:1px solid color-mix(in srgb,var(--good) 40%,var(--border));
   background:color-mix(in srgb,var(--good) 7%,var(--bg-raised));border-radius:var(--radius);
   padding:clamp(20px,4vw,30px);margin-top:26px}
+.confirm .clab{font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--fg-muted)}
 .confirm .oid{font-family:var(--mono);font-size:clamp(22px,5vw,30px);font-weight:700;color:var(--good);letter-spacing:1px}
+.confirm .ctext{color:var(--fg-muted);font-size:13.5px;margin-top:8px}
 .summary{font-family:var(--mono);font-size:12.5px;background:var(--bg-inset);border:1px solid var(--border);
   border-radius:var(--radius-sm);padding:16px;white-space:pre-wrap;word-break:break-word;margin-top:16px;color:var(--fg-muted)}
 .confirm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -253,11 +255,17 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
   <div class="wrap nav-in">
     <button class="brand keep" id="brandHome"><span class="tick">0x</span>101<span class="cursor"></span></button>
     <div class="nav-links">
-      <a data-nav="catalogo">catálogo</a>
-      <a data-nav="comprar" class="keep">como comprar</a>
-      <a data-nav="contato">contato</a>
+      <a data-nav="catalogo" data-i18n="nav.catalog">catalog</a>
+      <a data-nav="comprar" class="keep" data-i18n="nav.howto">how to buy</a>
+      <a data-nav="contato" data-i18n="nav.contact">contact</a>
     </div>
-    <button class="themer" id="themeBtn" aria-label="Alternar tema">tema</button>
+    <div class="nav-ctl">
+      <div class="langer" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="pt">PT</button>
+      </div>
+      <button class="themer" id="themeBtn" data-i18n="nav.theme" aria-label="Toggle theme">theme</button>
+    </div>
   </div>
 </nav>
 
@@ -265,36 +273,34 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
 <main id="view-home">
   <header class="hero">
     <div class="wrap">
-      <span class="kicker">tabelas .CT · cheat engine</span>
-      <h1>Tabelas de cheat<br>para jogar do <b>seu</b> jeito.</h1>
-      <p class="lede">Tabelas (<span class="mono">.CT</span>) feitas à mão para jogos single-player.
-        Vida infinita, recursos sem limite, editores de inventário — offline, sem afetar ninguém além
-        de você. Pagamento em USDT, entrega direta no seu e-mail.</p>
+      <span class="kicker" data-i18n="hero.kicker">.CT tables · cheat engine</span>
+      <h1 data-i18n-html="hero.title">Cheat tables<br>to play <b>your</b> way.</h1>
+      <p class="lede" data-i18n="hero.lede">Hand-made tables (.CT) for single-player games. Infinite health, unlimited resources, inventory editors — offline, affecting no one but you. Pay in USDT, delivered straight to your email.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" data-nav="catalogo">ver catálogo ↓</a>
-        <a class="btn btn-ghost" data-nav="comprar">como funciona</a>
+        <a class="btn btn-primary" data-nav="catalogo" data-i18n="hero.ctaCatalog">view catalog ↓</a>
+        <a class="btn btn-ghost" data-nav="comprar" data-i18n="hero.ctaHow">how it works</a>
       </div>
     </div>
   </header>
 
   <section id="catalogo" class="wrap">
-    <div class="sec-head"><span class="idx mono">0x01</span><h2>catálogo</h2></div>
+    <div class="sec-head"><span class="idx mono">0x01</span><h2 data-i18n="sec.catalog">catalog</h2></div>
     <div class="grid" id="catalogGrid"></div>
   </section>
 
   <div class="wrap"><div class="rule"></div></div>
 
   <section id="comprar" class="wrap">
-    <div class="sec-head"><span class="idx mono">0x02</span><h2>como comprar</h2></div>
+    <div class="sec-head"><span class="idx mono">0x02</span><h2 data-i18n="sec.howto">how to buy</h2></div>
     <div class="steps">
-      <div class="step"><div class="n mono">01</div><h4>Abra a página do jogo</h4>
-        <p>Clique no jogo no catálogo para ver tudo sobre a tabela e o preço em USDT.</p></div>
-      <div class="step"><div class="n mono">02</div><h4>Pague em USDT</h4>
-        <p>Copie o endereço da carteira (ou escaneie o QR) e envie o valor exato pela rede indicada.</p></div>
-      <div class="step"><div class="n mono">03</div><h4>Informe seu e-mail</h4>
-        <p>Preencha o e-mail de entrega e o hash da transação. Você recebe um ID de pedido.</p></div>
-      <div class="step"><div class="n mono">04</div><h4>Receba o arquivo</h4>
-        <p>Confirmo o pagamento na blockchain e envio o <span class="mono">.CT</span> para o seu e-mail.</p></div>
+      <div class="step"><div class="n mono">01</div><h4 data-i18n="step.1t">Open the game page</h4>
+        <p data-i18n="step.1d">Click a game in the catalog to see everything about the table and the price in USDT.</p></div>
+      <div class="step"><div class="n mono">02</div><h4 data-i18n="step.2t">Pay in USDT</h4>
+        <p data-i18n="step.2d">Copy the wallet address (or scan the QR) and send the exact amount over the indicated network.</p></div>
+      <div class="step"><div class="n mono">03</div><h4 data-i18n="step.3t">Enter your email</h4>
+        <p data-i18n="step.3d">Fill in the delivery email and the transaction hash. You'll get an order ID.</p></div>
+      <div class="step"><div class="n mono">04</div><h4 data-i18n="step.4t">Receive the file</h4>
+        <p data-i18n="step.4d">I confirm the payment on-chain and send the .CT to your email.</p></div>
     </div>
   </section>
 </main>
@@ -302,7 +308,7 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
 <!-- ======================= VISTA: PRODUTO ======================= -->
 <main id="view-product" hidden>
   <div class="wrap">
-    <nav class="crumb"><button id="backLink">← catálogo</button><span>/</span><span id="crumbName" class="mono"></span></nav>
+    <nav class="crumb"><button id="backLink" data-i18n="prod.back">← catalog</button><span>/</span><span id="crumbName" class="mono"></span></nav>
 
     <div class="phead">
       <div class="ptitle">
@@ -312,77 +318,75 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
       </div>
       <div class="pbuy">
         <span class="price mono" id="pPrice"></span>
-        <div class="pn">pagamento em USDT</div>
-        <a class="btn btn-primary" id="pBuyBtn">comprar ↓</a>
+        <div class="pn" data-i18n="prod.payInUsdt">payment in USDT</div>
+        <a class="btn btn-primary" id="pBuyBtn" data-i18n="prod.buy">buy ↓</a>
       </div>
     </div>
 
     <div class="pcols">
       <div class="pblock">
-        <h4>o que a tabela faz</h4>
+        <h4 data-i18n="prod.features">what the table does</h4>
         <ul class="feat" id="pFeatures"></ul>
         <div class="obs">
-          <h4 style="margin-top:22px">informativos &amp; observações</h4>
+          <h4 style="margin-top:22px" data-i18n="prod.obs">notices &amp; notes</h4>
           <ul class="obs-list" id="pObs"></ul>
         </div>
         <div class="note" id="pNote"></div>
       </div>
       <div class="pblock">
-        <h4>detalhes</h4>
+        <h4 data-i18n="prod.details">details</h4>
         <div id="pMeta"></div>
       </div>
     </div>
 
     <!-- checkout do produto -->
     <div class="checkout" id="checkout">
-      <div class="chead mono">finalizar — <span id="coProdName"></span></div>
-      <div class="csub">Sem cadastro. Pague em USDT e receba o arquivo no seu e-mail.</div>
+      <div class="chead mono"><span data-i18n="co.heading">checkout — </span><span id="coProdName"></span></div>
+      <div class="csub" data-i18n="co.sub">No sign-up. Pay in USDT and receive the file in your email.</div>
       <div class="co-grid">
         <div class="co-block">
-          <h4><span class="dot">1</span> pagamento</h4>
+          <h4><span class="dot">1</span> <span data-i18n="co.pay">payment</span></h4>
           <div class="paybox">
-            <div class="row"><span>valor</span><span class="mono" id="coPrice"></span></div>
-            <div class="row"><span>rede</span><span class="mono" id="coNetwork"></span></div>
-            <div class="row"><span>moeda</span><span class="mono">USDT</span></div>
+            <div class="row"><span data-i18n="co.amount">amount</span><span class="mono" id="coPrice"></span></div>
+            <div class="row"><span data-i18n="co.network">network</span><span class="mono" id="coNetwork"></span></div>
+            <div class="row"><span data-i18n="co.currency">currency</span><span class="mono">USDT</span></div>
             <div class="addr">
               <code id="coAddr"></code>
-              <button class="copy" id="copyAddr" type="button">copiar</button>
+              <button class="copy" id="copyAddr" type="button" data-i18n="co.copy">copy</button>
             </div>
             <div id="qr"></div>
           </div>
         </div>
         <div class="co-block">
-          <h4><span class="dot">2</span> entrega</h4>
+          <h4><span class="dot">2</span> <span data-i18n="co.delivery">delivery</span></h4>
           <form id="orderForm" novalidate>
             <div class="field">
-              <label for="email">E-mail para receber o arquivo <span class="req">*</span></label>
-              <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+              <label for="email"><span data-i18n="co.emailLabel">Email to receive the file</span> <span class="req">*</span></label>
+              <input type="email" id="email" name="email" data-i18n-ph="co.emailPh" placeholder="you@example.com" autocomplete="email" required>
             </div>
             <div class="field">
-              <label for="txhash">Hash da transação <span class="hint">(recomendado)</span></label>
-              <input type="text" id="txhash" name="txhash" placeholder="acelera a confirmação" class="mono">
+              <label for="txhash"><span data-i18n="co.txLabel">Transaction hash</span> <span class="hint" data-i18n="co.txHint">(recommended)</span></label>
+              <input type="text" id="txhash" name="txhash" data-i18n-ph="co.txPh" placeholder="speeds up confirmation" class="mono">
             </div>
             <div class="field">
-              <label for="msg">Observação <span class="hint">(opcional)</span></label>
-              <textarea id="msg" name="msg" placeholder="algo que eu deva saber sobre o pedido"></textarea>
+              <label for="msg"><span data-i18n="co.msgLabel">Note</span> <span class="hint" data-i18n="co.msgHint">(optional)</span></label>
+              <textarea id="msg" name="msg" data-i18n-ph="co.msgPh" placeholder="anything I should know about the order"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary co-submit">confirmar pedido</button>
-            <p class="co-foot">Seu e-mail é usado só para enviar o arquivo.</p>
+            <button type="submit" class="btn btn-primary co-submit" data-i18n="co.submit">confirm order</button>
+            <p class="co-foot" data-i18n="co.foot">Your email is used only to send the file.</p>
           </form>
         </div>
       </div>
 
       <div id="confirmWrap" hidden>
         <div class="confirm">
-          <div style="font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--fg-muted)">pedido registrado</div>
+          <div class="clab" data-i18n="cf.registered">order registered</div>
           <div class="oid mono" id="confOid">0x101-—</div>
-          <p style="color:var(--fg-muted);font-size:13.5px;margin-top:8px">
-            Guarde este ID. Se a notificação automática não chegar até mim, use o botão abaixo para copiar
-            o resumo e me enviar pelo <b>SimpleX</b> ou <b>Tuta</b> — assim seu pedido não se perde.</p>
+          <p class="ctext" data-i18n-html="cf.text">Keep this ID. If the automatic notification doesn't reach me, use the button below to copy the summary and send it to me on <b>SimpleX</b> or <b>Tuta</b> — so your order isn't lost.</p>
           <div class="summary mono" id="confSummary"></div>
           <div class="confirm-actions">
-            <button class="btn btn-primary" id="copySummary" type="button">copiar resumo</button>
-            <button class="btn btn-ghost" id="newOrder" type="button">novo pedido</button>
+            <button class="btn btn-primary" id="copySummary" type="button" data-i18n="cf.copySummary">copy summary</button>
+            <button class="btn btn-ghost" id="newOrder" type="button" data-i18n="cf.newOrder">new order</button>
           </div>
         </div>
       </div>
@@ -392,17 +396,17 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
 
 <!-- ======================= CONTATO + FOOTER (compartilhado) ======================= -->
 <section id="contato" class="wrap" style="margin-top:clamp(50px,8vw,90px)">
-  <div class="sec-head"><span class="idx mono">0x03</span><h2>contato &amp; suporte</h2></div>
+  <div class="sec-head"><span class="idx mono">0x03</span><h2 data-i18n="sec.contact">contact &amp; support</h2></div>
   <div class="contacts">
     <div class="contact-card">
-      <div class="label">e-mail · tuta</div>
+      <div class="label" data-i18n="contact.emailLabel">email · tuta</div>
       <div class="val" id="tutaVal"></div>
-      <button class="btn btn-ghost copy" id="copyTuta" type="button">copiar e-mail</button>
+      <button class="btn btn-ghost copy" id="copyTuta" type="button" data-i18n="contact.copyEmail">copy email</button>
     </div>
     <div class="contact-card">
       <div class="label">simplex</div>
       <div class="val" id="simplexVal"></div>
-      <a class="btn btn-ghost" id="simplexLink" href="#" target="_blank" rel="noopener">abrir no simplex</a>
+      <a class="btn btn-ghost" id="simplexLink" href="#" target="_blank" rel="noopener" data-i18n="contact.openSimplex">open in simplex</a>
     </div>
   </div>
 </section>
@@ -411,86 +415,304 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
   <div class="wrap">
     <div class="foot-in">
       <div class="foot-brand"><span class="tick">0x</span>101</div>
-      <p>Tabelas de cheat para jogos single-player. Pague em USDT, receba por e-mail.</p>
+      <p data-i18n="foot.tagline">Cheat tables for single-player games. Pay in USDT, delivered by email.</p>
     </div>
-    <p class="disclaimer">
-      As tabelas são destinadas exclusivamente a uso em modo single-player / offline, para o seu próprio
-      entretenimento. Modificar a memória de um jogo pode violar os termos de serviço do jogo e pode desativar
-      conquistas, saves em nuvem ou acionar sistemas anti-cheat em títulos com componentes online — use por sua
-      conta e risco e nunca em modos multiplayer. Nenhuma garantia de compatibilidade com versões futuras.
-      &copy; <span id="yr"></span> 0x101.
-    </p>
+    <p class="disclaimer"><span data-i18n="foot.disclaimer">The tables are intended solely for single-player / offline use, for your own entertainment. Modifying a game's memory may violate the game's terms of service and may disable achievements, cloud saves, or trigger anti-cheat systems in titles with online components — use at your own risk and never in multiplayer modes. No guarantee of compatibility with future versions.</span> &copy; <span id="yr"></span> 0x101.</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-/* =================================================================
-   CONFIGURAÇÃO — edite APENAS este bloco com os seus dados reais.
-   Cada objeto em "products" vira uma página própria em #id-do-jogo.
-   ================================================================= */
+
 const CONFIG = {
-  wallet:  "0x79cC4418C4550ABcCbf91c3945b3AA016d2C133D", // endereço USDT (EVM)
-  network: "Polygon (taxa baixa)",                 // rede da carteira acima
+  wallet:  "0x79cC4418C4550ABcCbf91c3945b3AA016d2C133D",
+  network: "Polygon (taxa baixa)",                 
 
-  tuta:    "0x101adm@tutamail.com",                 // seu Tutamail
-  simplex: "https://smp9.simplex.im/a#YFs2zPnzWHUxPWU0DhJdfMcigJIf0mdz7hdVklBY9hU", // seu link SimpleX
+  tuta:    "0x101adm@tutamail.com",                 
+  simplex: "https://smp9.simplex.im/a#YFs2zPnzWHUxPWU0DhJdfMcigJIf0mdz7hdVklBY9hU", 
 
-  web3formsKey: "",   // chave grátis de web3forms.com (notifica seu Tuta); vazio = só "copiar resumo"
+  web3formsKey: "", 
+
+  defaultLang: "en",
 
   products: [
     {
-      id: "enigma-do-medo",                 // <-- vira o link: #enigma-do-medo
-      name: "Tabela — Enigma do Medo",
-      game: "Enigma do Medo · PC (Steam)",
+      id: "enigma-of-fear",                
       version: "v1.0",
-      price: 5,                             // <-- preço em USDT
-      status: "wip",                        // "ok" (funcional) ou "wip" (em ajustes)
-      statusLabel: "funcional · ajustes finais",
-      desc: "Tabela para a campanha. Sobrevivência sem sustos indesejados.",
-      features: [
-        "Vida infinita",
-        "Medo / sanidade congelados",
-        "Recursos editáveis",
-        "Multiplicador de dano",
-        "Velocidade de movimento ajustável"
-      ],
-      meta: {
-        "Requer": "Cheat Engine 7.5+",
-        "Plataforma": "PC · Steam",
-        "Modo": "Single-player",
-        "Versão do jogo": "atual",
-        "Formato": ".CT",
-        "Atualizações": "correções enquanto a versão durar"
-      },
-      // Informativos e observações: cada item vira um cartão na página.
-      observations: [
-        ["uso",    "Abra o Cheat Engine, carregue o processo do jogo, abra o arquivo .CT e ative só os scripts que quiser."],
-        ["versão", "Testada na versão atual da Steam. Atualizações do jogo podem exigir uma nova versão da tabela."],
-        ["cuidado","Ative os recursos apenas quando precisar; alguns scripts podem conflitar entre si."],
-        ["offline","Use somente offline / single-player. Pode afetar conquistas e saves em nuvem."],
-        ["entrega","Envio manual após eu confirmar o pagamento na blockchain — geralmente em poucas horas."]
-      ],
-      note: "Tabela em <b>ajustes finais</b> — já funcional. Qualquer problema na sua versão do jogo, " +
-            "me chame no contato e eu ajusto."
+      price: 5,                             
+      status: "wip",                        
+      i18n: {
+        en: {
+          name: "Enigma of Fear",
+          game: "PC (Steam)",
+          statusLabel: "working · final tweaks",
+          desc: "Table for the single-player campaign. Survive without the unwanted scares.",
+          features: [
+            "Infinite health",
+            "Fear / sanity frozen",
+            "Infinite stamina",
+            "Items & consumables never deplete",
+            "Editable currency / resources",
+            "Damage multiplier",
+            "Adjustable movement speed",
+            "Freeze puzzle timers"
+          ],
+          meta: {
+            "Requires": "Cheat Engine 7.5+",
+            "Platform": "PC · Steam",
+            "Mode": "Single-player",
+            "Game version": "current",
+            "Format": ".CT",
+            "Updates": "fixes for as long as the version is current"
+          },
+          observations: [
+            ["use",     "Open Cheat Engine, attach the game process, open the .CT file and enable only the scripts you want."],
+            ["version", "Tested on the current Steam version. Game updates may require a new table version."],
+            ["caution", "Enable features only when needed; some scripts may conflict with each other."],
+            ["offline", "For offline / single-player use only. May affect achievements and cloud saves."],
+            ["delivery","Sent manually after I confirm the payment on-chain — usually within a few hours."]
+          ],
+          note: "Table in <b>final tweaks</b> — already working. Should any issue appear on your game version, " +
+                "please get in touch and I will provide the fix."
+        },
+        pt: {
+          name: "Enigma of Fear",
+          game: "PC (Steam)",
+          statusLabel: "funcional · ajustes finais",
+          desc: "Tabela para a campanha single-player. Sobreviva sem os sustos indesejados.",
+          features: [
+            "Vida infinita",
+            "Medo / sanidade congelados",
+            "Stamina infinita",
+            "Itens e consumíveis não se esgotam",
+            "Moeda / recursos editáveis",
+            "Multiplicador de dano",
+            "Velocidade de movimento ajustável",
+            "Congelar temporizadores de puzzle"
+          ],
+          meta: {
+            "Requer": "Cheat Engine 7.5+",
+            "Plataforma": "PC · Steam",
+            "Modo": "Single-player",
+            "Versão do jogo": "atual",
+            "Formato": ".CT",
+            "Atualizações": "correções enquanto a versão estiver atual"
+          },
+          observations: [
+            ["uso",     "Abra o Cheat Engine, anexe o processo do jogo, abra o arquivo .CT e ative somente os scripts desejados."],
+            ["versão",  "Testada na versão atual da Steam. Atualizações do jogo podem exigir uma nova versão da tabela."],
+            ["cuidado", "Ative os recursos apenas quando necessário; alguns scripts podem conflitar entre si."],
+            ["offline", "Para uso somente offline / single-player. Pode afetar conquistas e saves em nuvem."],
+            ["entrega", "Envio manual após a confirmação do pagamento na blockchain — normalmente em poucas horas."]
+          ],
+          note: "Tabela em <b>ajustes finais</b> — já funcional. Caso surja qualquer problema na sua versão do jogo, " +
+                "entre em contato e providenciarei o ajuste."
+        }
+      }
+    },
+    {
+      id: "sniper-ghost-warrior-3",         
+      version: "v7.0",
+      price: 7,                            
+      status: "ok",
+      i18n: {
+        en: {
+          name: "Sniper Ghost Warrior 3",
+          game: "PC (Steam)",
+          statusLabel: "working · v7.0",
+          desc: "Complete table for the campaign: combat, stealth and mobility under your control.",
+          features: [
+            "Infinite health / God Mode",
+            "Infinite stamina",
+            "Infinite ammo",
+            "No reload",
+            "Infinite silencer durability",
+            "No recoil",
+            "Infinite drone battery",
+            "Super speed",
+            "Slow motion / bullet time",
+            "Super jump",
+            "Stealth mode",
+            "Money + resources — under development"
+          ],
+          meta: {
+            "Requires": "Cheat Engine 7.5+",
+            "Platform": "PC · Steam",
+            "Mode": "Single-player",
+            "Table version": "v7.0",
+            "Format": ".CT",
+            "Updates": "fixes for as long as the version is current"
+          },
+          observations: [
+            ["use",     "Open Cheat Engine, attach the game process, open the .CT file and enable only the scripts you want."],
+            ["partial", "Money + resources is still under development. All other features are working in this v7.0."],
+            ["version", "Tested on the current Steam version. Game updates may require a new table version."],
+            ["caution", "Enable features only when needed; some scripts (such as super speed and slow motion) may conflict with each other."],
+            ["offline", "For offline / single-player use only. May affect achievements and cloud saves."],
+            ["delivery","Sent manually after I confirm the payment on-chain — usually within a few hours."]
+          ],
+          note: "Table <b>working</b> on v7.0. The <b>money + resources</b> module is still under development and " +
+                "will ship in an update; everything else already works normally."
+        },
+        pt: {
+          name: "Sniper Ghost Warrior 3",
+          game: "PC (Steam)",
+          statusLabel: "funcional · v7.0",
+          desc: "Tabela completa para a campanha: combate, furtividade e mobilidade sob seu controle.",
+          features: [
+            "Vida infinita / God Mode",
+            "Stamina infinita",
+            "Munição infinita",
+            "Sem recarga (No Reload)",
+            "Durabilidade infinita do silenciador",
+            "Sem recuo (No Recoil)",
+            "Bateria infinita do drone",
+            "Super velocidade",
+            "Câmera lenta / Bullet Time",
+            "Super pulo",
+            "Modo furtivo (Stealth Mode)",
+            "Dinheiro + recursos — em desenvolvimento"
+          ],
+          meta: {
+            "Requer": "Cheat Engine 7.5+",
+            "Plataforma": "PC · Steam",
+            "Modo": "Single-player",
+            "Versão da tabela": "v7.0",
+            "Formato": ".CT",
+            "Atualizações": "correções enquanto a versão estiver atual"
+          },
+          observations: [
+            ["uso",     "Abra o Cheat Engine, anexe o processo do jogo, abra o arquivo .CT e ative somente os scripts desejados."],
+            ["parcial", "O recurso de dinheiro + recursos ainda está em desenvolvimento. Todos os demais recursos estão funcionais nesta v7.0."],
+            ["versão",  "Testada na versão atual da Steam. Atualizações do jogo podem exigir uma nova versão da tabela."],
+            ["cuidado", "Ative os recursos apenas quando necessário; alguns scripts (como super velocidade e câmera lenta) podem conflitar entre si."],
+            ["offline", "Para uso somente offline / single-player. Pode afetar conquistas e saves em nuvem."],
+            ["entrega", "Envio manual após a confirmação do pagamento na blockchain — normalmente em poucas horas."]
+          ],
+          note: "Tabela <b>funcional</b> na v7.0. O módulo de <b>dinheiro + recursos</b> ainda está em desenvolvimento " +
+                "e será disponibilizado em uma atualização; o restante já funciona normalmente."
+        }
+      }
+    },
+    {
+      id: "hollow-knight-silksong",         
+      version: "",
+      price: null,
+      status: "soon",
+      soon: true,                           
+      i18n: {
+        en: {
+          name: "Hollow Knight: Silksong",
+          game: "PC (Steam)",
+          statusLabel: "in development",
+          desc: "Planned not built yet. It is still to be developed and implemented; the full feature list (health, silk, resources and more) will be published here once it is ready."
+        },
+        pt: {
+          name: "Hollow Knight: Silksong",
+          game: "PC (Steam)",
+          statusLabel: "em desenvolvimento",
+          desc: "Tabela planejada — ainda não construída. Será desenvolvida e implementada em breve; a lista completa de recursos (vida, seda, recursos e mais) será publicada aqui assim que estiver pronta."
+        }
+      }
     }
-    // Novo jogo? Copie o bloco acima, troque o "id" e os dados. A página aparece sozinha.
+    
   ]
 };
 
-/* =================================================================
-   Daqui para baixo não precisa editar.
-   ================================================================= */
+
+const I18N = {
+  en: {
+    "nav.catalog":"catalog", "nav.howto":"how to buy", "nav.contact":"contact", "nav.theme":"theme",
+    "hero.kicker":".CT tables · cheat engine",
+    "hero.title":"Cheat tables<br>to play <b>your</b> way.",
+    "hero.lede":"Hand-made tables (.CT) for single-player games. Infinite health, unlimited resources, inventory editors — offline, affecting no one but you. Pay in USDT, delivered straight to your email.",
+    "hero.ctaCatalog":"view catalog ↓", "hero.ctaHow":"how it works",
+    "sec.catalog":"catalog", "sec.howto":"how to buy", "sec.contact":"contact & support",
+    "step.1t":"Open the game page", "step.1d":"Click a game in the catalog to see everything about the table and the price in USDT.",
+    "step.2t":"Pay in USDT", "step.2d":"Copy the wallet address (or scan the QR) and send the exact amount over the indicated network.",
+    "step.3t":"Enter your email", "step.3d":"Fill in the delivery email and the transaction hash. You'll get an order ID.",
+    "step.4t":"Receive the file", "step.4d":"I confirm the payment on-chain and send the .CT to your email.",
+    "card.go":"view table →",
+    "prod.back":"← catalog", "prod.buy":"buy ↓", "prod.payInUsdt":"payment in USDT",
+    "prod.features":"what the table does", "prod.obs":"notices & notes", "prod.details":"details",
+    "co.heading":"checkout — ", "co.sub":"No sign-up. Pay in USDT and receive the file in your email.",
+    "co.pay":"payment", "co.delivery":"delivery",
+    "co.amount":"amount", "co.network":"network", "co.currency":"currency",
+    "co.copy":"copy", "co.copied":"copied ✓", "co.qrFallback":"use the address above",
+    "co.emailLabel":"Email to receive the file", "co.emailPh":"you@example.com",
+    "co.txLabel":"Transaction hash", "co.txHint":"(recommended)", "co.txPh":"speeds up confirmation",
+    "co.msgLabel":"Note", "co.msgHint":"(optional)", "co.msgPh":"anything I should know about the order",
+    "co.submit":"confirm order", "co.foot":"Your email is used only to send the file.",
+    "cf.registered":"order registered",
+    "cf.text":"Keep this ID. If the automatic notification doesn't reach me, use the button below to copy the summary and send it to me on <b>SimpleX</b> or <b>Tuta</b> — so your order isn't lost.",
+    "cf.copySummary":"copy summary", "cf.newOrder":"new order",
+    "contact.emailLabel":"email · tuta", "contact.copyEmail":"copy email", "contact.openSimplex":"open in simplex",
+    "foot.tagline":"Cheat tables for single-player games. Pay in USDT, delivered by email.",
+    "foot.disclaimer":"The tables are intended solely for single-player / offline use, for your own entertainment. Modifying a game's memory may violate the game's terms of service and may disable achievements, cloud saves, or trigger anti-cheat systems in titles with online components — use at your own risk and never in multiplayer modes. No guarantee of compatibility with future versions.",
+    "sum.order":"Order", "sum.product":"Product", "sum.amount":"Amount", "sum.email":"Email",
+    "sum.tx":"TX hash", "sum.note":"Note", "sum.wallet":"Wallet", "sum.date":"Date",
+    "sum.notInformed":"(not provided)", "sum.dash":"—", "sum.subject":"New order"
+  },
+  pt: {
+    "nav.catalog":"catálogo", "nav.howto":"como comprar", "nav.contact":"contato", "nav.theme":"tema",
+    "hero.kicker":"tabelas .CT · cheat engine",
+    "hero.title":"Tabelas de cheat<br>para jogar do <b>seu</b> jeito.",
+    "hero.lede":"Tabelas (.CT) feitas à mão para jogos single-player. Vida infinita, recursos ilimitados, editores de inventário — offline, sem afetar ninguém além de você. Pagamento em USDT, entrega diretamente no seu e-mail.",
+    "hero.ctaCatalog":"ver catálogo ↓", "hero.ctaHow":"como funciona",
+    "sec.catalog":"catálogo", "sec.howto":"como comprar", "sec.contact":"contato & suporte",
+    "step.1t":"Abra a página do jogo", "step.1d":"Clique no jogo no catálogo para ver tudo sobre a tabela e o preço em USDT.",
+    "step.2t":"Pague em USDT", "step.2d":"Copie o endereço da carteira (ou escaneie o QR) e envie o valor exato pela rede indicada.",
+    "step.3t":"Informe seu e-mail", "step.3d":"Preencha o e-mail de entrega e o hash da transação. Você receberá um ID de pedido.",
+    "step.4t":"Receba o arquivo", "step.4d":"Confirmo o pagamento na blockchain e envio o .CT para o seu e-mail.",
+    "card.go":"ver tabela →",
+    "prod.back":"← catálogo", "prod.buy":"comprar ↓", "prod.payInUsdt":"pagamento em USDT",
+    "prod.features":"o que a tabela faz", "prod.obs":"informativos & observações", "prod.details":"detalhes",
+    "co.heading":"finalizar — ", "co.sub":"Sem cadastro. Pague em USDT e receba o arquivo no seu e-mail.",
+    "co.pay":"pagamento", "co.delivery":"entrega",
+    "co.amount":"valor", "co.network":"rede", "co.currency":"moeda",
+    "co.copy":"copiar", "co.copied":"copiado ✓", "co.qrFallback":"use o endereço acima",
+    "co.emailLabel":"E-mail para receber o arquivo", "co.emailPh":"voce@exemplo.com",
+    "co.txLabel":"Hash da transação", "co.txHint":"(recomendado)", "co.txPh":"acelera a confirmação",
+    "co.msgLabel":"Observação", "co.msgHint":"(opcional)", "co.msgPh":"algo que eu deva saber sobre o pedido",
+    "co.submit":"confirmar pedido", "co.foot":"Seu e-mail é usado somente para enviar o arquivo.",
+    "cf.registered":"pedido registrado",
+    "cf.text":"Guarde este ID. Caso a notificação automática não chegue até mim, utilize o botão abaixo para copiar o resumo e enviá-lo pelo <b>SimpleX</b> ou <b>Tuta</b> — assim seu pedido não se perde.",
+    "cf.copySummary":"copiar resumo", "cf.newOrder":"novo pedido",
+    "contact.emailLabel":"e-mail · tuta", "contact.copyEmail":"copiar e-mail", "contact.openSimplex":"abrir no simplex",
+    "foot.tagline":"Tabelas de cheat para jogos single-player. Pague em USDT, receba por e-mail.",
+    "foot.disclaimer":"As tabelas destinam-se exclusivamente ao uso em modo single-player / offline, para o seu próprio entretenimento. Modificar a memória de um jogo pode violar os termos de serviço do jogo e pode desativar conquistas, saves em nuvem ou acionar sistemas anti-cheat em títulos com componentes online — use por sua conta e risco e nunca em modos multiplayer. Não há garantia de compatibilidade com versões futuras.",
+    "sum.order":"Pedido", "sum.product":"Produto", "sum.amount":"Valor", "sum.email":"E-mail",
+    "sum.tx":"TX hash", "sum.note":"Observação", "sum.wallet":"Carteira", "sum.date":"Data",
+    "sum.notInformed":"(não informado)", "sum.dash":"—", "sum.subject":"Novo pedido"
+  }
+};
+
+
 (function(){
   const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
   const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;};
   const vendable = CONFIG.products.filter(p=>!p.soon);
   const byId = id => vendable.find(p=>p.id===id);
+
+  /* ---- idioma ---- */
+  let lang = CONFIG.defaultLang || 'en';
+  try{ const s=localStorage.getItem('0x101-lang'); if(s==='en'||s==='pt') lang=s; }catch(e){}
+  const t = k => (I18N[lang] && I18N[lang][k]) || (I18N.en[k]||k);
+  const loc = p => (p.i18n && (p.i18n[lang]||p.i18n.en)) || {};
 
   $('#yr').textContent=new Date().getFullYear();
   $('#tutaVal').textContent=CONFIG.tuta;
   $('#simplexVal').textContent=CONFIG.simplex.replace(/^https?:\/\//,'');
   $('#simplexLink').href=CONFIG.simplex;
+
+  function applyStatic(){
+    document.documentElement.lang = (lang==='pt'?'pt-BR':'en');
+    $$('[data-i18n]').forEach(n=>{ n.textContent=t(n.getAttribute('data-i18n')); });
+    $$('[data-i18n-html]').forEach(n=>{ n.innerHTML=t(n.getAttribute('data-i18n-html')); });
+    $$('[data-i18n-ph]').forEach(n=>{ n.setAttribute('placeholder', t(n.getAttribute('data-i18n-ph'))); });
+    $$('.langer button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  }
 
   /* ---- tema ---- */
   const root=document.documentElement;
@@ -505,39 +727,54 @@ const CONFIG = {
     drawQR(true);
   });
 
+  /* ---- badge de status ---- */
+  function badgeHTML(p){
+    const l=loc(p);
+    return p.status==='ok'
+      ? `<span class="badge ok">${l.statusLabel||'working'}</span>`
+      : `<span class="badge wip">${l.statusLabel||'in progress'}</span>`;
+  }
+
   /* ---- catálogo ---- */
   const grid=$('#catalogGrid');
-  CONFIG.products.forEach((p,i)=>{
-    const c=el('div','card');
-    const off='0x'+String(i+1).padStart(2,'0');
-    if(p.soon){
-      c.classList.add('soon');
-      c.innerHTML=`<span class="offset mono">${off} · vazio</span><p>em breve</p>`;
-      grid.appendChild(c); return;
-    }
-    const st=p.status==='ok'
-      ? `<span class="badge ok">${p.statusLabel||'funcional'}</span>`
-      : `<span class="badge wip">${p.statusLabel||'em ajustes'}</span>`;
-    c.innerHTML=`
-      <span class="offset mono">${off}</span>
-      <h3>${p.name}</h3>
-      <div class="game mono">${p.game}</div>
-      <div class="badges">${st}<span class="badge mono">${p.version||''}</span></div>
-      <p class="desc">${p.desc||''}</p>
-      <div class="foot">
-        <span class="price mono">${p.price} <small>USDT</small></span>
-        <span class="go mono">ver tabela →</span>
-      </div>`;
-    c.addEventListener('click',()=>{ location.hash=p.id; });
-    c.setAttribute('role','link'); c.tabIndex=0;
-    c.addEventListener('keydown',e=>{ if(e.key==='Enter'){ location.hash=p.id; } });
-    grid.appendChild(c);
-  });
+  function buildCatalog(){
+    grid.innerHTML='';
+    CONFIG.products.forEach((p,i)=>{
+      const c=el('div','card');
+      const off='0x'+String(i+1).padStart(2,'0');
+      if(p.soon){
+        const l=loc(p);
+        c.classList.add('soon');
+        c.innerHTML=`
+          <span class="offset mono">${off} · ${lang==='pt'?'em breve':'soon'}</span>
+          <h3>${l.name||''}</h3>
+          <div class="game mono">${l.game||''}</div>
+          <div class="badges"><span class="badge wip">${l.statusLabel||(lang==='pt'?'em desenvolvimento':'in development')}</span></div>
+          <p class="desc">${l.desc||''}</p>`;
+        grid.appendChild(c); return;
+      }
+      const l=loc(p);
+      c.innerHTML=`
+        <span class="offset mono">${off}</span>
+        <h3>${l.name||''}</h3>
+        <div class="game mono">${l.game||''}</div>
+        <div class="badges">${badgeHTML(p)}<span class="badge mono">${p.version||''}</span></div>
+        <p class="desc">${l.desc||''}</p>
+        <div class="foot">
+          <span class="price mono">${p.price} <small>USDT</small></span>
+          <span class="go mono">${t('card.go')}</span>
+        </div>`;
+      c.addEventListener('click',()=>{ location.hash=p.id; });
+      c.setAttribute('role','link'); c.tabIndex=0;
+      c.addEventListener('keydown',e=>{ if(e.key==='Enter'){ location.hash=p.id; } });
+      grid.appendChild(c);
+    });
+  }
 
   /* ---- copiar helper ---- */
-  function copyText(text,btn,ok){
+  function copyText(text,btn,okKey){
     const label=btn.textContent;
-    const done=()=>{ btn.textContent=ok||'copiado ✓'; btn.classList.add('done');
+    const done=()=>{ btn.textContent=t(okKey||'co.copied'); btn.classList.add('done');
       setTimeout(()=>{ btn.textContent=label; btn.classList.remove('done'); },1600); };
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done).catch(()=>fb(text,done));
@@ -549,7 +786,7 @@ const CONFIG = {
     try{ document.execCommand('copy'); done(); }catch(e){}
     document.body.removeChild(ta);
   }
-  $('#copyTuta').addEventListener('click',()=>copyText(CONFIG.tuta,$('#copyTuta'),'copiado ✓'));
+  $('#copyTuta').addEventListener('click',()=>copyText(CONFIG.tuta,$('#copyTuta')));
   $('#copyAddr').addEventListener('click',()=>copyText(CONFIG.wallet,$('#copyAddr')));
 
   /* ---- QR ---- */
@@ -558,44 +795,42 @@ const CONFIG = {
     const box=$('#qr'); if(!box) return;
     if(qrDrawn&&!force) return;
     box.innerHTML='';
-    if(typeof QRCode==='undefined'){ box.innerHTML='<span class="fallback">use o endereço acima</span>'; return; }
+    if(typeof QRCode==='undefined'){ box.innerHTML=`<span class="fallback">${t('co.qrFallback')}</span>`; return; }
     try{
       new QRCode(box,{text:CONFIG.wallet,width:132,height:132,
         colorDark:'#0b0d10',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
       qrDrawn=true;
-    }catch(e){ box.innerHTML='<span class="fallback">use o endereço acima</span>'; }
+    }catch(e){ box.innerHTML=`<span class="fallback">${t('co.qrFallback')}</span>`; }
   }
 
   /* ---- render da página de produto ---- */
   let current=null;
   function renderProduct(p){
     current=p;
-    $('#crumbName').textContent=p.name;
-    $('#pName').textContent=p.name;
-    $('#pGame').textContent=p.game;
+    const l=loc(p);
+    $('#crumbName').textContent=l.name||'';
+    $('#pName').textContent=l.name||'';
+    $('#pGame').textContent=l.game||'';
     $('#pPrice').innerHTML=`${p.price} <small>USDT</small>`;
-    const st=p.status==='ok'
-      ? `<span class="badge ok">${p.statusLabel||'funcional'}</span>`
-      : `<span class="badge wip">${p.statusLabel||'em ajustes'}</span>`;
-    $('#pBadges').innerHTML=st+`<span class="badge mono">${p.version||''}</span>`;
+    $('#pBadges').innerHTML=badgeHTML(p)+`<span class="badge mono">${p.version||''}</span>`;
 
     const fl=$('#pFeatures'); fl.innerHTML='';
-    (p.features||[]).forEach(f=>{ const li=el('li'); li.textContent=f; fl.appendChild(li); });
+    (l.features||[]).forEach(f=>{ const li=el('li'); li.textContent=f; fl.appendChild(li); });
 
     const ol=$('#pObs'); ol.innerHTML='';
-    (p.observations||[]).forEach(([tag,txt])=>{
+    (l.observations||[]).forEach(([tag,txt])=>{
       const li=el('li'); li.innerHTML=`<span class="tag">${tag}</span><span>${txt}</span>`; ol.appendChild(li);
     });
 
     const note=$('#pNote');
-    if(p.note){ note.hidden=false; note.innerHTML=p.note; } else note.hidden=true;
+    if(l.note){ note.hidden=false; note.innerHTML=l.note; } else note.hidden=true;
 
     const m=$('#pMeta'); m.innerHTML='';
-    Object.entries(p.meta||{}).forEach(([k,v])=>{
+    Object.entries(l.meta||{}).forEach(([k,v])=>{
       const r=el('div','meta-row'); r.innerHTML=`<span>${k}</span><span class="mono">${v}</span>`; m.appendChild(r);
     });
 
-    $('#coProdName').textContent=p.name;
+    $('#coProdName').textContent=l.name||'';
     $('#coPrice').textContent=`${p.price} USDT`;
     $('#coNetwork').textContent=CONFIG.network;
     $('#coAddr').textContent=CONFIG.wallet;
@@ -608,8 +843,8 @@ const CONFIG = {
     $('#view-product').hidden=true;
     $('#view-home').hidden=false;
     if(scrollTo){
-      const t=document.getElementById(scrollTo);
-      if(t){ t.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+      const n=document.getElementById(scrollTo);
+      if(n){ n.scrollIntoView({behavior:'smooth',block:'start'}); return; }
     }
     window.scrollTo({top:0,behavior:'auto'});
   }
@@ -629,8 +864,19 @@ const CONFIG = {
   }
   window.addEventListener('hashchange',route);
 
+  /* ---- troca de idioma ---- */
+  function setLang(next){
+    if(next!==lang){ lang=next; try{ localStorage.setItem('0x101-lang',lang); }catch(e){} }
+    applyStatic();
+    buildCatalog();
+    if(!$('#view-product').hidden && current){ renderProduct(current); }
+  }
+  $$('.langer button').forEach(b=>{
+    b.addEventListener('click',()=>setLang(b.dataset.lang));
+  });
+
   /* ---- navegação ---- */
-  document.querySelectorAll('[data-nav]').forEach(a=>{
+  $$('[data-nav]').forEach(a=>{
     a.addEventListener('click',e=>{
       e.preventDefault();
       const target=a.getAttribute('data-nav');
@@ -656,19 +902,21 @@ const CONFIG = {
       $('#email').focus(); $('#email').style.borderColor='var(--danger)'; return;
     }
     $('#email').style.borderColor='';
-    const id=orderId(), p=current;
-    const data={id,product:p.name,version:p.version||'',price:`${p.price} USDT`,
+    const id=orderId(), p=current, l=loc(p);
+    const prodName=l.name||'';
+    const data={id,product:prodName,version:p.version||'',price:`${p.price} USDT`,
       network:CONFIG.network,wallet:CONFIG.wallet,email,
       txhash:$('#txhash').value.trim(),msg:$('#msg').value.trim(),date:new Date().toISOString()};
+    const dateStr=new Date().toLocaleString(lang==='pt'?'pt-BR':'en-US');
     const summary=
-`Pedido ${id}
-Produto: ${data.product} ${data.version}
-Valor:   ${data.price} · ${data.network}
-E-mail:  ${data.email}
-TX hash: ${data.txhash||'(não informado)'}
-Obs:     ${data.msg||'—'}
-Carteira:${data.wallet}
-Data:    ${new Date().toLocaleString('pt-BR')}`;
+`${t('sum.order')} ${id}
+${t('sum.product')}: ${prodName} ${data.version}
+${t('sum.amount')}: ${data.price} · ${data.network}
+${t('sum.email')}: ${data.email}
+${t('sum.tx')}: ${data.txhash||t('sum.notInformed')}
+${t('sum.note')}: ${data.msg||t('sum.dash')}
+${t('sum.wallet')}: ${data.wallet}
+${t('sum.date')}: ${dateStr}`;
     $('#confOid').textContent=id;
     $('#confSummary').textContent=summary;
     $('#confirmWrap').hidden=false;
@@ -677,11 +925,11 @@ Data:    ${new Date().toLocaleString('pt-BR')}`;
         fetch('https://api.web3forms.com/submit',{method:'POST',
           headers:{'Content-Type':'application/json','Accept':'application/json'},
           body:JSON.stringify({access_key:CONFIG.web3formsKey,
-            subject:`[0x101] Novo pedido ${id} — ${p.name}`,from_name:'Loja 0x101',...data})
+            subject:`[0x101] ${t('sum.subject')} ${id} — ${prodName}`,from_name:'0x101',...data})
         }).catch(()=>{});
       }catch(e){}
     }
-    $('#copySummary').onclick=()=>copyText(summary,$('#copySummary'),'copiado ✓');
+    $('#copySummary').onclick=()=>copyText(summary,$('#copySummary'),'co.copied');
     $('#confirmWrap').scrollIntoView({behavior:'smooth',block:'center'});
   });
   $('#newOrder').addEventListener('click',()=>{
@@ -689,6 +937,9 @@ Data:    ${new Date().toLocaleString('pt-BR')}`;
     $('#checkout').scrollIntoView({behavior:'smooth',block:'start'});
   });
 
-  route(); // estado inicial a partir do #hash
+  /* ---- inicialização ---- */
+  applyStatic();
+  buildCatalog();
+  route();
 })();
 </script>
