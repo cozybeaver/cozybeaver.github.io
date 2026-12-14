@@ -279,20 +279,20 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
       <p class="lede" data-i18n="hero.lede">Hand-made tables (.CT) for single-player games. Infinite health, unlimited resources, inventory editors — offline, affecting no one but you. Pay in USDT, delivered straight to your email.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" data-nav="catalogo" data-i18n="hero.ctaCatalog">view catalog ↓</a>
-        <a class="btn btn-ghost" data-nav="comprar" data-i18n="hero.ctaHow">how it works</a>
+        <a class="btn btn-ghost" data-nav="comprar" data-i18n="hero.ctaHow">How it works</a>
       </div>
     </div>
   </header>
 
   <section id="catalogo" class="wrap">
-    <div class="sec-head"><span class="idx mono">0x01</span><h2 data-i18n="sec.catalog">catalog</h2></div>
+    <div class="sec-head"><span class="idx mono">0x01</span><h2 data-i18n="sec.catalog">Catalog</h2></div>
     <div class="grid" id="catalogGrid"></div>
   </section>
 
   <div class="wrap"><div class="rule"></div></div>
 
   <section id="comprar" class="wrap">
-    <div class="sec-head"><span class="idx mono">0x02</span><h2 data-i18n="sec.howto">how to buy</h2></div>
+    <div class="sec-head"><span class="idx mono">0x02</span><h2 data-i18n="sec.howto">How to buy</h2></div>
     <div class="steps">
       <div class="step"><div class="n mono">01</div><h4 data-i18n="step.1t">Open the game page</h4>
         <p data-i18n="step.1d">Click a game in the catalog to see everything about the table and the price in USDT.</p></div>
@@ -397,17 +397,17 @@ footer p{font-size:12px;color:var(--fg-faint);max-width:52ch}
 
 <!-- ======================= CONTATO + FOOTER (compartilhado) ======================= -->
 <section id="contato" class="wrap" style="margin-top:clamp(50px,8vw,90px)">
-  <div class="sec-head"><span class="idx mono">0x03</span><h2 data-i18n="sec.contact">contact &amp; support</h2></div>
+  <div class="sec-head"><span class="idx mono">0x03</span><h2 data-i18n="sec.contact">Contact &amp; Support</h2></div>
   <div class="contacts">
     <div class="contact-card">
       <div class="label" data-i18n="contact.emailLabel">email · tuta</div>
       <div class="val" id="tutaVal"></div>
-      <button class="btn btn-ghost" id="copyTuta" type="button" data-i18n="contact.copyEmail">copy email</button>
+      <button class="btn btn-ghost" id="copyTuta" type="button" data-i18n="contact.copyEmail">Copy e-mail</button>
     </div>
     <div class="contact-card">
       <div class="label">simplex</div>
       <div class="val" id="simplexVal"></div>
-      <a class="btn btn-ghost" id="simplexLink" href="#" target="_blank" rel="noopener" data-i18n="contact.openSimplex">open in simplex</a>
+      <a class="btn btn-ghost" id="simplexLink" href="#" target="_blank" rel="noopener" data-i18n="contact.openSimplex">Open in SimpleX</a>
     </div>
   </div>
 </section>
@@ -597,22 +597,95 @@ const CONFIG = {
     },
     {
       id: "hollow-knight-silksong",
-      version: "",
-      price: null,
-      status: "soon",
-      soon: true,
+      version: "v4.0",
+      price: 7,                             // <-- AJUSTE o preço em USDT
+      status: "ok",
       i18n: {
         en: {
           name: "Hollow Knight: Silksong",
           game: "PC (Steam)",
-          statusLabel: "in development",
-          desc: "Planned table — not built yet. It is still to be developed and implemented. The full feature list (health, silk, resources and more) will be published here once it is ready."
+          statusLabel: "working · v4.0",
+          desc: "Complete table for the campaign: combat, movement, tools and resources fully under your control.",
+          features: [
+            "God Mode",
+            "One-hit kill",
+            "Always critical",
+            "Damage multiplier",
+            "Infinite health",
+            "Infinite silk",
+            "Infinite air jumps",
+            "Infinite dashes",
+            "Always can attack",
+            "Speed multiplier",
+            "Money: mega gain",
+            "Money multiplier",
+            "Shards: mega gain",
+            "Shards multiplier",
+            "No crafting requirements",
+            "Infinite tool usage",
+            "Can equip tools anywhere",
+            "Game speed"
+          ],
+          meta: {
+            "Requires": "Cheat Engine 7.5+",
+            "Platform": "PC · Steam",
+            "Mode": "Single-player",
+            "Table version": "v4.0",
+            "Format": ".CT",
+            "Updates": "fixes for as long as the version is current"
+          },
+          observations: [
+            ["use",     "Open Cheat Engine, attach the game process, open the .CT file and enable only the scripts you want."],
+            ["version", "Tested on the current Steam version. Game updates may require a new table version."],
+            ["caution", "Enable features only when needed; some scripts (such as game speed and the multipliers) may conflict with each other."],
+            ["offline", "For offline / single-player use only. May affect achievements and cloud saves."],
+            ["delivery","Sent manually after I confirm the payment on-chain — usually within a few hours."]
+          ],
+          note: "Table <b>working</b> on v4.0, covering combat, movement, tools and resources (money, shards and crafting). " +
+                "Should any issue appear on your game version, please get in touch and I will provide the fix."
         },
         pt: {
           name: "Hollow Knight: Silksong",
           game: "PC (Steam)",
-          statusLabel: "em desenvolvimento",
-          desc: "Tabela planejada — ainda não construída. Será desenvolvida e implementada em breve. A lista completa de recursos (vida, seda, recursos e mais) será publicada aqui assim que estiver pronta."
+          statusLabel: "funcional · v4.0",
+          desc: "Tabela completa para a campanha: combate, movimento, ferramentas e recursos totalmente sob seu controle.",
+          features: [
+            "God Mode",
+            "Morte com um golpe (One-Hit Kill)",
+            "Sempre crítico",
+            "Multiplicador de dano",
+            "Vida infinita",
+            "Seda infinita",
+            "Pulos aéreos infinitos",
+            "Dashes infinitos",
+            "Sempre pode atacar",
+            "Multiplicador de velocidade",
+            "Dinheiro: ganho enorme",
+            "Multiplicador de dinheiro",
+            "Fragmentos: ganho enorme",
+            "Multiplicador de fragmentos",
+            "Sem requisitos de criação",
+            "Uso infinito de ferramentas",
+            "Equipar ferramentas em qualquer lugar",
+            "Velocidade do jogo"
+          ],
+          meta: {
+            "Requer": "Cheat Engine 7.5+",
+            "Plataforma": "PC · Steam",
+            "Modo": "Single-player",
+            "Versão da tabela": "v4.0",
+            "Formato": ".CT",
+            "Atualizações": "correções enquanto a versão estiver atual"
+          },
+          observations: [
+            ["uso",     "Abra o Cheat Engine, anexe o processo do jogo, abra o arquivo .CT e ative somente os scripts desejados."],
+            ["versão",  "Testada na versão atual da Steam. Atualizações do jogo podem exigir uma nova versão da tabela."],
+            ["cuidado", "Ative os recursos apenas quando necessário; alguns scripts (como velocidade do jogo e os multiplicadores) podem conflitar entre si."],
+            ["offline", "Para uso somente offline / single-player. Pode afetar conquistas e saves em nuvem."],
+            ["entrega", "Envio manual após a confirmação do pagamento na blockchain — normalmente em poucas horas."]
+          ],
+          note: "Tabela <b>funcional</b> na v4.0, cobrindo combate, movimento, ferramentas e recursos (dinheiro, fragmentos e criação). " +
+                "Caso surja qualquer problema na sua versão do jogo, entre em contato e providenciarei o ajuste."
         }
       }
     }
@@ -655,12 +728,12 @@ const I18N = {
     "sum.notInformed":"(not provided)", "sum.dash":"—", "sum.subject":"New order"
   },
   pt: {
-    "nav.catalog":"catálogo", "nav.howto":"como comprar", "nav.contact":"contato", "nav.theme":"tema",
+    "nav.catalog":"catálogo", "nav.howto":"Como comprar", "nav.contact":"contato", "nav.theme":"tema",
     "hero.kicker":"tabelas .CT · cheat engine",
     "hero.title":"Tabelas de cheat<br>para jogar do <b>seu</b> jeito.",
     "hero.lede":"Tabelas (.CT) feitas à mão para jogos single-player. Vida infinita, recursos ilimitados, editores de inventário — offline, sem afetar ninguém além de você. Pagamento em USDT, entrega diretamente no seu e-mail.",
-    "hero.ctaCatalog":"ver catálogo ↓", "hero.ctaHow":"como funciona",
-    "sec.catalog":"catálogo", "sec.howto":"como comprar", "sec.contact":"contato & suporte",
+    "hero.ctaCatalog":"Ver catálogo ↓", "hero.ctaHow":"Como funciona",
+    "sec.catalog":"catálogo", "sec.howto":"Como comprar", "sec.contact":"Contato & Suporte",
     "step.1t":"Abra a página do jogo", "step.1d":"Clique no jogo no catálogo para ver tudo sobre a tabela e o preço em USDT.",
     "step.2t":"Pague em USDT", "step.2d":"Copie o endereço da carteira (ou escaneie o QR) e envie o valor exato pela rede indicada.",
     "step.3t":"Informe seu e-mail", "step.3d":"Preencha o e-mail de entrega e o hash da transação. Você receberá um ID de pedido.",
@@ -679,7 +752,7 @@ const I18N = {
     "cf.registered":"pedido registrado",
     "cf.text":"Guarde este ID. Caso a notificação automática não chegue até mim, utilize o botão abaixo para copiar o resumo e enviá-lo pelo <b>SimpleX</b> ou <b>Tuta</b> — assim seu pedido não se perde.",
     "cf.copySummary":"copiar resumo", "cf.newOrder":"novo pedido",
-    "contact.emailLabel":"e-mail · tuta", "contact.copyEmail":"copiar e-mail", "contact.openSimplex":"abrir no simplex",
+    "contact.emailLabel":"e-mail · tuta", "contact.copyEmail":"Copiar e-mail", "contact.openSimplex":"Abrir no SimpleX",
     "foot.tagline":"Tabelas de cheat para jogos single-player. Pague em USDT, receba por e-mail.",
     "foot.disclaimer":"As tabelas destinam-se exclusivamente ao uso em modo single-player / offline, para o seu próprio entretenimento. Modificar a memória de um jogo pode violar os termos de serviço do jogo e pode desativar conquistas, saves em nuvem ou acionar sistemas anti-cheat em títulos com componentes online — use por sua conta e risco e nunca em modos multiplayer. Não há garantia de compatibilidade com versões futuras.",
     "sum.order":"Pedido", "sum.product":"Produto", "sum.amount":"Valor", "sum.email":"E-mail",
